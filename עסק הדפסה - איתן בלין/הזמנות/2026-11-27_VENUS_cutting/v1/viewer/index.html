@@ -1,0 +1,140 @@
+<title>VENUS Cutting Display</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Heebo:wght@400;500;700&display=swap">
+<style>
+/* Layout: header strip, then the 3D stage beside a narrow control column (stacks on phones). */
+:root{
+  --bg:#e9ecee; --panel:#f7f8f9; --ink:#1d2226; --muted:#5d666d; --line:#cfd5da;
+  --accent:#8a4a22; --accent-ink:#ffffff; --stage-top:#dfe3e6; --stage-bot:#c9cfd3;
+  --display:"Rye", Georgia, "Times New Roman", serif; --body:"Heebo", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171a; --panel:#1c2024; --ink:#e7eaec; --muted:#9aa3aa; --line:#30363c;
+  --accent:#d58a52; --accent-ink:#1a0f08; --stage-top:#22272c; --stage-bot:#121518; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171a; --panel:#1c2024; --ink:#e7eaec; --muted:#9aa3aa; --line:#30363c;
+  --accent:#d58a52; --accent-ink:#1a0f08; --stage-top:#22272c; --stage-bot:#121518; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);direction:rtl;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,40px);letter-spacing:.04em;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:14px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+@media (max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;min-height:420px;height:min(70vh,640px);border-radius:10px;overflow:hidden;
+  background:linear-gradient(180deg,var(--stage-top),var(--stage-bot));border:1px solid var(--line)}
+#stage canvas{display:block;width:100%;height:100%}
+#status{position:absolute;inset:auto 12px 12px auto;font-size:13px;color:var(--muted);background:var(--panel);padding:4px 10px;border-radius:6px;border:1px solid var(--line)}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:14px;min-width:0}
+h2{font-size:13px;letter-spacing:.06em;color:var(--muted);margin:0 0 6px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.parts{display:flex;flex-direction:column;gap:4px}
+.parts label{display:grid;grid-template-columns:auto 14px 1fr auto;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.sw{width:14px;height:14px;border-radius:3px;border:1px solid var(--line)}
+.num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;direction:ltr}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}
+.facts dt{color:var(--muted)} .facts dd{margin:0;font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+</style>
+<div class="wrap">
+  <header>
+    <h1>VENUS</h1>
+    <span class="sub">סוסת קאטינג ברגע ה־drop מול עגל · דגם תצוגה 1:16 · גרסה v1</span>
+  </header>
+  <div class="main">
+    <div id="stage"><span id="status">טוען את הדגם…</span></div>
+    <aside>
+      <div>
+        <h2>זווית</h2>
+        <div class="btns" id="views">
+          <button id="v-34" data-v="34" class="on">3/4 חזית</button>
+          <button id="v-front" data-v="front">חזית</button>
+          <button id="v-side" data-v="side">צד הסוסה</button>
+          <button id="v-head" data-v="head">ראש מול ראש</button>
+          <button id="v-top" data-v="top">מלמעלה</button>
+        </div>
+      </div>
+      <div>
+        <h2>מבט מפוצץ</h2>
+        <div class="btns"><button id="explode">פרק לחלקים</button><button id="spin">סיבוב אוטומטי</button></div>
+      </div>
+      <div>
+        <h2>חלקים (מגש לכל צבע)</h2>
+        <div class="parts" id="parts"></div>
+      </div>
+      <div>
+        <h2>מידות</h2>
+        <dl class="facts">
+          <dt>קנה מידה</dt><dd>1:16</dd>
+          <dt>אורך הסוסה</dt><dd>149 מ"מ (אף–זנב)</dd>
+          <dt>בסיס</dt><dd>236 × 160 × 20 מ"מ</dd>
+          <dt>עין מול עין</dt><dd>44 מ"מ ≈ 1.2 אורכי ראש</dd>
+          <dt>חיבורים</dt><dd>7 פינים מודפסים + קליפס לשלט, בלי דבק</dd>
+        </dl>
+      </div>
+      <p class="note">גוררים לסיבוב, גלגלת או צביטה לזום. הצבעים הם צבעי הפילמנט: סוסה Caramel, עגל ושלט שחור, אוכף וגדר חום כהה, בסיס Desert Tan.</p>
+    </aside>
+  </div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const stage=document.getElementById('stage'), status=document.getElementById('status');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); renderer.setClearColor(0x000000,0);
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,1,1,4000); cam.up.set(0,0,1);
+const ctl=new OrbitControls(cam,renderer.domElement); ctl.enableDamping=true; ctl.target.set(0,0,30);
+scene.add(new THREE.HemisphereLight(0xffffff,0x6b5a45,1.15));
+const sun=new THREE.DirectionalLight(0xffffff,1.6); sun.position.set(-180,-220,320); scene.add(sun);
+const rim=new THREE.DirectionalLight(0xffffff,0.55); rim.position.set(220,240,120); scene.add(rim);
+function resize(){const r=stage.getBoundingClientRect(); renderer.setSize(r.width,r.height,false); cam.aspect=r.width/Math.max(1,r.height); cam.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(stage); resize();
+const VIEWS={'34':[-170,-300,190],'front':[0,-360,90],'side':[-30,330,120],'head':[180,-260,80],'top':[0,-1,420]};
+function go(v){const p=VIEWS[v]; cam.position.set(p[0],p[1],p[2]); ctl.target.set(0,0,30); ctl.update();
+  document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
+document.querySelectorAll('#views button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+go('34');
+const groups={}; let exploded=0, target=0, spin=false;
+function b64(s){const bin=atob(s); const u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i); return u;}
+async function load(){
+  const txt=await (await fetch('model.txt')).text();
+  const ds=new Blob([b64(txt.trim())]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const parts=JSON.parse(await new Response(ds).text());
+  const list=document.getElementById('parts');
+  for(const p of parts){
+    const q=new Uint16Array(b64(p.v).buffer), f=new Uint32Array(b64(p.f).buffer);
+    const pos=new Float32Array(q.length);
+    for(let i=0;i<q.length;i++){const k=i%3; pos[i]=p.lo[k]+q[i]/65535*(p.hi[k]-p.lo[k]);}
+    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setIndex(new THREE.BufferAttribute(f,1)); g.computeVertexNormals();
+    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p.color,roughness:p.id==='sign'?0.45:0.78,metalness:p.id==='sign'?0.35:0.0}));
+    scene.add(m); groups[p.id]={mesh:m,ex:p.explode};
+    const id='show-'+p.id;
+    const lab=document.createElement('label'); lab.htmlFor=id;
+    lab.innerHTML=`<input type="checkbox" id="${id}" checked><span class="sw" style="background:${p.color}"></span><span>${p.name}</span><span class="num">${(p.nf/1000).toFixed(0)}K</span>`;
+    lab.querySelector('input').addEventListener('change',e=>{m.visible=e.target.checked;});
+    list.appendChild(lab);
+  }
+  status.textContent='גוררים לסיבוב';
+  setTimeout(()=>{status.hidden=true;},2500);
+}
+load().catch(e=>{status.textContent='הדגם לא נטען: '+e.message;});
+document.getElementById('explode').addEventListener('click',e=>{target=target?0:1; e.target.classList.toggle('on',!!target); e.target.textContent=target?'הרכב בחזרה':'פרק לחלקים';});
+document.getElementById('spin').addEventListener('click',e=>{spin=!spin; e.target.classList.toggle('on',spin);});
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){
+  exploded+= (target-exploded)*(reduce?1:0.12);
+  for(const k in groups){const {mesh,ex}=groups[k]; mesh.position.set(ex[0]*exploded,ex[1]*exploded,ex[2]*exploded);}
+  if(spin){const a=0.004; const x=cam.position.x,y=cam.position.y; cam.position.x=x*Math.cos(a)-y*Math.sin(a); cam.position.y=x*Math.sin(a)+y*Math.cos(a);}
+  ctl.update(); renderer.render(scene,cam); requestAnimationFrame(tick);
+}
+tick();
+</script>

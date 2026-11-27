@@ -1,0 +1,197 @@
+{
+ "1_sorrel_horse": {
+  "filament": "Bambu PLA Matte – Caramel (או Terracotta) | סוסה בצבע ערמוני",
+  "color": "#B5652B",
+  "objects": [
+   {
+    "name": "horse",
+    "bbox": [
+     85.9,
+     154.1,
+     66.5
+    ],
+    "volume_cm3": 102.36
+   },
+   {
+    "name": "pin_horse_d2.5_L8.5_x2#1",
+    "bbox": [
+     2.7,
+     8.5,
+     2.4
+    ],
+    "volume_cm3": 0.04
+   },
+   {
+    "name": "pin_horse_d2.5_L8.5_x2#2",
+    "bbox": [
+     2.7,
+     8.5,
+     2.4
+    ],
+    "volume_cm3": 0.04
+   },
+   {
+    "name": "pin_horse_d2.5_L8.5_x2_spare",
+    "bbox": [
+     2.7,
+     8.5,
+     2.4
+    ],
+    "volume_cm3": 0.04
+   },
+   {
+    "name": "pin_horse_d2.0_L8.8_x1",
+    "bbox": [
+     2.3,
+     8.8,
+     1.9
+    ],
+    "volume_cm3": 0.03
+   },
+   {
+    "name": "pin_horse_d2.0_L8.8_x1_spare",
+    "bbox": [
+     2.3,
+     8.8,
+     1.9
+    ],
+    "volume_cm3": 0.03
+   },
+   {
+    "name": "pin_horse_d2.0_L8.2_x1",
+    "bbox": [
+     2.3,
+     8.2,
+     1.9
+    ],
+    "volume_cm3": 0.03
+   },
+   {
+    "name": "pin_horse_d2.0_L8.2_x1_spare",
+    "bbox": [
+     2.3,
+     8.2,
+     1.9
+    ],
+    "volume_cm3": 0.03
+   }
+  ]
+ },
+ "2_black_calf_sign": {
+  "filament": "Bambu PLA Matte – Charcoal (שחור)",
+  "color": "#2A2A2A",
+  "objects": [
+   {
+    "name": "calf",
+    "bbox": [
+     58.4,
+     110.5,
+     59.6
+    ],
+    "volume_cm3": 51.26
+   },
+   {
+    "name": "sign",
+    "bbox": [
+     67.6,
+     17.0,
+     3.4
+    ],
+    "volume_cm3": 2.99
+   },
+   {
+    "name": "pin_calf_cloud_d3.0_L12.4_x1",
+    "bbox": [
+     3.1,
+     12.4,
+     3.0
+    ],
+    "volume_cm3": 0.09
+   },
+   {
+    "name": "pin_calf_cloud_d3.0_L12.4_x1_spare",
+    "bbox": [
+     3.1,
+     12.4,
+     3.0
+    ],
+    "volume_cm3": 0.09
+   }
+  ]
+ },
+ "3_brown_saddle_fence": {
+  "filament": "Bambu PLA Matte – Dark Brown (חום כהה)",
+  "color": "#4A2E1E",
+  "objects": [
+   {
+    "name": "fence",
+    "bbox": [
+     94.4,
+     99.3,
+     9.4
+    ],
+    "volume_cm3": 23.15
+   },
+   {
+    "name": "saddle",
+    "bbox": [
+     42.7,
+     57.1,
+     45.0
+    ],
+    "volume_cm3": 7.39
+   },
+   {
+    "name": "pin_saddle_d2.0_L6.59_x1",
+    "bbox": [
+     2.3,
+     6.6,
+     1.9
+    ],
+    "volume_cm3": 0.02
+   },
+   {
+    "name": "pin_saddle_d2.0_L6.59_x1_spare",
+    "bbox": [
+     2.3,
+     6.6,
+     1.9
+    ],
+    "volume_cm3": 0.02
+   },
+   {
+    "name": "pin_saddle_d2.5_L4.29_x1",
+    "bbox": [
+     2.7,
+     4.3,
+     2.4
+    ],
+    "volume_cm3": 0.02
+   },
+   {
+    "name": "pin_saddle_d2.5_L4.29_x1_spare",
+    "bbox": [
+     2.7,
+     4.3,
+     2.4
+    ],
+    "volume_cm3": 0.02
+   }
+  ]
+ },
+ "4_tan_base": {
+  "filament": "Bambu PLA Matte – Desert Tan (חול)",
+  "color": "#C9A66B",
+  "objects": [
+   {
+    "name": "base",
+    "bbox": [
+     236.0,
+     155.6,
+     46.9
+    ],
+    "volume_cm3": 617.65
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+"""keep largest watertight component, quadric-decimate with topology preservation (pymeshlab), verify watertight + manifold."""
+import numpy as np, trimesh, sys, pymeshlab, manifold3d as m3d
+src,out,target=sys.argv[1],sys.argv[2],int(float(sys.argv[3]))
+z=np.load(src); m=trimesh.Trimesh(z['v'],z['f'],process=True)
+cc=m.split(only_watertight=False); big=max(cc,key=lambda c:abs(c.volume))
+print('components',len(cc),'kept vol',round(big.volume/1000,2),'cm3 tris',len(big.faces),'watertight',big.is_watertight)
+if big.volume<0: big.invert()
+ms=pymeshlab.MeshSet(); ms.add_mesh(pymeshlab.Mesh(big.vertices,big.faces))
+ms.apply_coord_taubin_smoothing(stepsmoothnum=6)
+ms.meshing_decimation_quadric_edge_collapse(targetfacenum=target,preservetopology=True,preserveboundary=True,preservenormal=True,qualitythr=0.4,optimalplacement=True,planarquadric=True)
+mm=ms.current_mesh(); t=trimesh.Trimesh(mm.vertex_matrix(),mm.face_matrix(),process=False)
+L=np.max([np.linalg.norm(t.vertices[t.faces[:,i]]-t.vertices[t.faces[:,(i+1)%3]],axis=1) for i in range(3)],axis=0)
+M=m3d.Manifold(m3d.Mesh(vert_properties=np.asarray(t.vertices,np.float32),tri_verts=np.asarray(t.faces,np.uint32)))
+print('decimated tris',len(t.faces),'watertight',t.is_watertight,'manifold',M.status(),'vol',round(t.volume/1000,2),'max edge',L.max().round(2),'bbox',t.bounds.round(2).tolist())
+np.savez_compressed(out,v=t.vertices,f=t.faces)
